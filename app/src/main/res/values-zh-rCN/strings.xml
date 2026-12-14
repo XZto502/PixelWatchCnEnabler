@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pixel Watch 国行解锁</string>
+    <string name="xposed_description">通过 LSPosed 运行时 Hook 解除国行 HyperOS / 安卓 ROM 的 GMS 与 Wear OS 限制，让 Google Pixel Watch 3 正常配对连接。</string>
+
+    <string name="status_active_title">LSPosed 模块已激活</string>
+    <string name="status_active_subtitle">Xposed API v%1$d • 已对勾选的作用域生效</string>
+    <string name="status_inactive_title">模块尚未激活</string>
+    <string name="status_inactive_subtitle">请在 LSPosed 管理器中启用本模块，勾选推荐作用域后重启手机。</string>
+
+    <string name="section_diagnostics">运行环境诊断</string>
+    <string name="btn_refresh">刷新检测</string>
+    <string name="btn_copy_report">复制诊断报告</string>
+    <string name="report_copied">诊断报告已复制到剪贴板</string>
+
+    <string name="section_hook_config">Hook 策略开关</string>
+    <string name="prefs_readonly_warning">当前无法使用 LSPosed 跨进程共享配置（模块未激活）。设置将暂存本地，激活后自动生效。</string>
+
+    <string name="pref_hide_cn_features_title">屏蔽国行 GMS 系统特性</string>
+    <string name="pref_hide_cn_features_summary">在 PackageManager 与 SystemConfig 中隐藏 cn.google.services、cn.google 与 services_updater。</string>
+
+    <string name="pref_hide_wear_cn_title">隐藏 Wear OS 中国版包名</string>
+    <string name="pref_hide_wear_cn_summary">屏蔽 com.google.android.wearable.app.cn 检测，防止 GMS 与手表 App 走中国版路由。</string>
+
+    <string name="pref_hook_device_props_title">绕过 GMS DeviceProperties 判定</string>
+    <string name="pref_hook_device_props_summary">拦截 GMS 内部的 isLatchsky、isSidewinder 等国行设备判定方法并返回 false。</string>
+
+    <string name="pref_spoof_region_props_title">伪装 HyperOS / 国行区域属性</string>
+    <string name="pref_spoof_region_props_summary">对谷歌与手表应用覆写 ro.miui.region、ro.boot.hwc、persist.sys.country 等系统属性。</string>
+
+    <string name="pref_spoof_sim_region_title">伪装国内 SIM / 运营商 ISO</string>
+    <string name="pref_spoof_sim_region_summary">将 cn / 460xx 运营商与国家码替换为下方所选的目标区域预设。</string>
+
+    <string name="pref_spoof_google_exp_title">伪装 GOOGLE_EXPERIENCE 特性</string>
+    <string name="pref_spoof_google_exp_summary">可选：向目标应用声明存在 com.google.android.feature.GOOGLE_EXPERIENCE。</string>
+
+    <string name="pref_verbose_logging_title">详细 Hook 日志</string>
+    <string name="pref_verbose_logging_summary">将拦截记录输出到 LSPosed 日志与 Logcat（标签：PixelWatchCN）。</string>
+
+    <string name="label_region_preset">目标区域预设</string>
+
+    <string name="section_checklist">配对与使用清单</string>
+    <string name="checklist_body">1. 在 LSPosed 管理器中启用本模块。\n2. 勾选作用域：系统框架 (android)、Google Pixel Watch、Google Play 服务、Google 服务框架、Google Play 商店、Fitbit。\n3. 重启手机（或强行停止 Google Play 服务与 Pixel Watch App）。\n4. 配对前请先清除 Google Pixel Watch App 的全部存储数据。\n5. 配对全程保持可正常访问 Google 的网络代理/VPN。\n6. 若手表此前配对失败过，请先将 Pixel Watch 3 恢复出厂设置后再重新配对。</string>
+
+    <string name="diag_ok">正常</string>
+    <string name="diag_warn">注意</string>
+    <string name="diag_err">异常</string>
+    <string name="diag_info">信息</string>
+</resources>

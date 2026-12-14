@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pixel Watch CN Enabler</string>
+    <string name="xposed_description">Bypass China-ROM GMS &amp; Wear OS CN restrictions so Google Pixel Watch 3 pairs normally on Xiaomi HyperOS / CN ROMs.</string>
+
+    <string name="status_active_title">LSPosed Module Active</string>
+    <string name="status_active_subtitle">Xposed API v%1$d • Hooks active for enabled scopes</string>
+    <string name="status_inactive_title">Module Not Activated</string>
+    <string name="status_inactive_subtitle">Enable this module in LSPosed Manager, check the recommended scopes, and reboot.</string>
+
+    <string name="section_diagnostics">Environment Diagnostics</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="btn_copy_report">Copy Report</string>
+    <string name="report_copied">Diagnostic report copied to clipboard</string>
+
+    <string name="section_hook_config">Hook Configuration</string>
+    <string name="prefs_readonly_warning">LSPosed shared prefs unavailable (module not active yet). Changes are saved locally until activated.</string>
+
+    <string name="pref_hide_cn_features_title">Hide CN GMS System Features</string>
+    <string name="pref_hide_cn_features_summary">Strip cn.google.services, cn.google, and services_updater from PackageManager &amp; SystemConfig.</string>
+
+    <string name="pref_hide_wear_cn_title">Hide Wear OS China Package</string>
+    <string name="pref_hide_wear_cn_summary">Hide com.google.android.wearable.app.cn so GMS &amp; Pixel Watch App route to full GMS.</string>
+
+    <string name="pref_hook_device_props_title">Bypass GMS DeviceProperties Checks</string>
+    <string name="pref_hook_device_props_summary">Force DeviceProperties.isLatchsky / isSidewinder / isWearableWithoutPlayStore to false.</string>
+
+    <string name="pref_spoof_region_props_title">Spoof HyperOS / CN Region Properties</string>
+    <string name="pref_spoof_region_props_summary">Override ro.miui.region, ro.boot.hwc, persist.sys.country, etc. for Google apps.</string>
+
+    <string name="pref_spoof_sim_region_title">Spoof Chinese SIM / Carrier ISO</string>
+    <string name="pref_spoof_sim_region_summary">Replace cn / 460xx SIM &amp; network operator signals with the selected region preset.</string>
+
+    <string name="pref_spoof_google_exp_title">Spoof GOOGLE_EXPERIENCE Feature</string>
+    <string name="pref_spoof_google_exp_summary">Optional: report com.google.android.feature.GOOGLE_EXPERIENCE as true.</string>
+
+    <string name="pref_verbose_logging_title">Verbose Hook Logging</string>
+    <string name="pref_verbose_logging_summary">Log intercepted checks to LSPosed logs &amp; Logcat (tag: PixelWatchCN).</string>
+
+    <string name="label_region_preset">Target Region Preset</string>
+
+    <string name="section_checklist">Setup &amp; Pairing Checklist</string>
+    <string name="checklist_body">1. Enable Pixel Watch CN Enabler in LSPosed Manager.\n2. Check scopes: System Framework (android), Google Pixel Watch, Google Play services, Google Services Framework, Google Play Store, Fitbit.\n3. Reboot phone (or soft-reboot / force-stop Google Play services &amp; Pixel Watch App).\n4. Clear storage of Google Pixel Watch App before pairing.\n5. Keep a Google-accessible VPN/proxy active during pairing.\n6. If Pixel Watch 3 previously failed pairing, factory reset the watch first.</string>
+
+    <string name="diag_ok">OK</string>
+    <string name="diag_warn">WARN</string>
+    <string name="diag_err">ISSUE</string>
+    <string name="diag_info">INFO</string>
+</resources>
