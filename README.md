@@ -26,8 +26,8 @@
 
 | Hook 模块 | 作用 |
 | :--- | :--- |
-| **SystemServerFeatureHook** | 在 `system_server`（`SystemConfig`、`ComputerEngine`、`IPackageManagerBase`、`PackageManagerService`）中屏蔽 `cn.google.services`、`cn.google`、`com.google.android.feature.services_updater`、`com.google.android.feature.GOOGLE_EXPERIENCE` 以外的国行特性。 |
-| **AppPackageManagerHook** | 拦截目标应用的 `hasSystemFeature`、`getSystemAvailableFeatures`，并彻底隐藏 `com.google.android.wearable.app.cn`（`getPackageInfo`、`getApplicationInfo`、`getInstalledPackages`、`queryIntentServices`、`resolveService` 等）。 |
+| **SystemServerFeatureHook** | 在 `system_server`（`SystemConfig`、`ComputerEngine`、`IPackageManagerBase`、`PackageManagerService`）中屏蔽 `cn.google`、`cn.google.*`、`com.google.android.feature.services_updater`、`com.google.android.feature.CN_GOOGLE_SERVICES` 等国行特性，并确保存在 `android.software.companion_device_setup`。 |
+| **AppPackageManagerHook** | 拦截目标应用的 `hasSystemFeature` / `getSystemAvailableFeatures`，屏蔽国行特性并解锁 Pixel Watch 绑定所需的 `companion_device_setup`、`GOOGLE_BUILD`、`GOOGLE_EXPERIENCE`、`EXCHANGE_6_2`、`TURBO_PRELOAD`，同时隐藏 `com.google.android.wearable.app.cn`。 |
 | **DevicePropertiesHook** | 强制 `com.google.android.gms.common.util.DeviceProperties` 中的 `isLatchsky`、`isSidewinder`、`isWearableWithoutPlayStore` 返回 `false`。 |
 | **SystemPropertiesHook** | 在目标谷歌/手表进程内覆写 `ro.miui.region`、`ro.miui.build.region`、`ro.boot.hwc`、`persist.sys.country` 等国行属性。 |
 | **TelephonyHook** | 将国内 SIM / 网络国家码（`cn`）与运营商号段（`460xx`）伪装为所选目标区域预设（`US` / `GB` / `JP` / `TW` / `SG`）。 |

@@ -59,12 +59,26 @@ object EnvironmentDiagnostics {
         val cnServices = pm.hasSystemFeature("cn.google.services")
         val cnGoogle = pm.hasSystemFeature("cn.google")
         val servicesUpdater = pm.hasSystemFeature("com.google.android.feature.services_updater")
-        val googleExp = pm.hasSystemFeature("com.google.android.feature.GOOGLE_EXPERIENCE")
         val hasAnyCnFlag = cnServices || cnGoogle || servicesUpdater
         items += DiagnosticItem(
             label = "CN GMS System Features",
-            detail = "cn.google.services=$cnServices, cn.google=$cnGoogle, services_updater=$servicesUpdater, GOOGLE_EXPERIENCE=$googleExp",
+            detail = "cn.google.services=$cnServices, cn.google=$cnGoogle, services_updater=$servicesUpdater",
             severity = if (hasAnyCnFlag) Severity.WARN else Severity.OK,
+        )
+
+        val companionSetup = pm.hasSystemFeature("android.software.companion_device_setup")
+        val ble = pm.hasSystemFeature("android.hardware.bluetooth_le")
+        val googleBuild = pm.hasSystemFeature("com.google.android.feature.GOOGLE_BUILD")
+        val googleExp = pm.hasSystemFeature("com.google.android.feature.GOOGLE_EXPERIENCE")
+        val exchange62 = pm.hasSystemFeature("com.google.android.feature.EXCHANGE_6_2")
+        val turboPreload = pm.hasSystemFeature("com.google.android.feature.TURBO_PRELOAD")
+        val nfc = pm.hasSystemFeature("android.hardware.nfc")
+        val uwb = pm.hasSystemFeature("android.hardware.uwb")
+        val missingBinding = !companionSetup || !googleBuild || !googleExp || !exchange62 || !turboPreload
+        items += DiagnosticItem(
+            label = "Pixel Watch Binding Features",
+            detail = "companion_device_setup=$companionSetup, bluetooth_le=$ble, GOOGLE_BUILD=$googleBuild, GOOGLE_EXPERIENCE=$googleExp, EXCHANGE_6_2=$exchange62, TURBO_PRELOAD=$turboPreload, nfc=$nfc, uwb=$uwb",
+            severity = if (!ble) Severity.ERROR else if (missingBinding) Severity.WARN else Severity.OK,
         )
 
         val wearCnInfo = getPackageInfoOrNull(pm, PKG_WEAR_CN)

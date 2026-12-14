@@ -40,7 +40,11 @@ object AppPackageManagerHook {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         val featureName = param.args.firstOrNull() as? String ?: return
                         val config = HookConfigLoader.get()
-                        val override = FeatureFilterPolicy.evaluateHasSystemFeature(featureName, config) ?: return
+                        val override = FeatureFilterPolicy.evaluateHasSystemFeature(
+                            featureName,
+                            config,
+                            isSystemServer = false,
+                        ) ?: return
                         param.result = override
                         HookLogger.verbose(
                             config.verboseLogging,
@@ -65,10 +69,11 @@ object AppPackageManagerHook {
                         @Suppress("UNCHECKED_CAST")
                         val features = param.result as? Array<FeatureInfo> ?: return
                         val config = HookConfigLoader.get()
-                        if (!config.hideCnFeatures && !config.spoofGoogleExperience) return
+                        val toInject = FeatureFilterPolicy.featuresToInject(config, isSystemServer = false)
+                        if (!config.hideCnFeatures && toInject.isEmpty()) return
 
-                        val filtered = ArrayList<FeatureInfo>(features.size + 1)
-                        var hasGoogleExp = false
+                        val filtered = ArrayList<FeatureInfo>(features.size + toInject.size)
+                        val existingNames = HashSet<String>(features.size)
                         var changed = false
 
                         for (fi in features) {
@@ -76,15 +81,17 @@ object AppPackageManagerHook {
                                 changed = true
                                 continue
                             }
-                            if (fi.name == FeatureFilterPolicy.FEATURE_GOOGLE_EXPERIENCE) {
-                                hasGoogleExp = true
+                            if (!fi.name.isNullOrEmpty()) {
+                                existingNames.add(fi.name)
                             }
                             filtered.add(fi)
                         }
 
-                        if (config.spoofGoogleExperience && !hasGoogleExp) {
-                            filtered.add(FeatureInfo().apply { name = FeatureFilterPolicy.FEATURE_GOOGLE_EXPERIENCE })
-                            changed = true
+                        for (missing in toInject) {
+                            if (missing !in existingNames) {
+                                filtered.add(FeatureInfo().apply { name = missing })
+                                changed = true
+                            }
                         }
 
                         if (changed) {
@@ -92,7 +99,7 @@ object AppPackageManagerHook {
                             HookLogger.verbose(
                                 config.verboseLogging,
                                 "apm_get_features_$hostPkg",
-                                "[$hostPkg] Filtered getSystemAvailableFeatures (count=${filtered.size})",
+                                "[$hostPkg] Updated getSystemAvailableFeatures (count=${filtered.size})",
                             )
                         }
                     }

@@ -35,18 +35,15 @@ object SystemServerFeatureHook {
                         if (!config.hideCnFeatures) return
                         @Suppress("UNCHECKED_CAST")
                         val map = param.result as? MutableMap<String, FeatureInfo> ?: return
-                        val removed = mutableListOf<String>()
-                        for (feature in FeatureFilterPolicy.BLOCKED_CN_FEATURES) {
-                            if (map.containsKey(feature)) {
+                        val toRemove = map.keys.filter { FeatureFilterPolicy.isBlockedCnFeature(it) }
+                        if (toRemove.isNotEmpty()) {
+                            for (feature in toRemove) {
                                 map.remove(feature)
-                                removed.add(feature)
                             }
-                        }
-                        if (removed.isNotEmpty()) {
                             HookLogger.verbose(
                                 config.verboseLogging,
                                 "sysconfig_removed",
-                                "SystemConfig.getAvailableFeatures stripped $removed",
+                                "SystemConfig.getAvailableFeatures stripped $toRemove",
                             )
                         }
                     }
@@ -67,7 +64,11 @@ object SystemServerFeatureHook {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         val featureName = param.args.firstOrNull() as? String ?: return
                         val config = HookConfigLoader.get()
-                        val override = FeatureFilterPolicy.evaluateHasSystemFeature(featureName, config) ?: return
+                        val override = FeatureFilterPolicy.evaluateHasSystemFeature(
+                            featureName,
+                            config,
+                            isSystemServer = true,
+                        ) ?: return
                         param.result = override
                         HookLogger.verbose(
                             config.verboseLogging,
@@ -84,9 +85,10 @@ object SystemServerFeatureHook {
                 object : XC_MethodHook() {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         val config = HookConfigLoader.get()
-                        if (!config.hideCnFeatures) return
+                        val toInject = FeatureFilterPolicy.featuresToInject(config, isSystemServer = true)
+                        if (!config.hideCnFeatures && toInject.isEmpty()) return
                         val result = param.result ?: return
-                        filterParceledListSlice(result, classLoader, config.verboseLogging)?.let {
+                        filterParceledListSlice(result, classLoader, config, toInject)?.let {
                             param.result = it
                         }
                     }
@@ -100,29 +102,40 @@ object SystemServerFeatureHook {
     private fun filterParceledListSlice(
         slice: Any,
         classLoader: ClassLoader,
-        verboseLogging: Boolean,
+        config: io.github.pixelwatchcnenabler.config.HookConfig,
+        toInject: Set<String>,
     ): Any? =
         runCatching {
             @Suppress("UNCHECKED_CAST")
             val list = XposedHelpers.callMethod(slice, "getList") as? List<*> ?: return null
             var changed = false
-            val filtered = ArrayList<Any?>(list.size)
+            val filtered = ArrayList<Any?>(list.size + toInject.size)
+            val existingNames = HashSet<String>(list.size)
             for (item in list) {
                 val fi = item as? FeatureInfo
-                if (fi != null && fi.name in FeatureFilterPolicy.BLOCKED_CN_FEATURES) {
+                if (fi != null && FeatureFilterPolicy.shouldStripFeature(fi.name, config)) {
                     changed = true
                     continue
                 }
+                if (fi != null && !fi.name.isNullOrEmpty()) {
+                    existingNames.add(fi.name)
+                }
                 filtered.add(item)
+            }
+            for (missing in toInject) {
+                if (missing !in existingNames) {
+                    filtered.add(FeatureInfo().apply { name = missing })
+                    changed = true
+                }
             }
             if (!changed) return null
             val sliceClass = XposedHelpers.findClassIfExists("android.content.pm.ParceledListSlice", classLoader)
                 ?: slice.javaClass
             val ctor = sliceClass.getConstructor(List::class.java)
             HookLogger.verbose(
-                verboseLogging,
+                config.verboseLogging,
                 "sys_get_features",
-                "Filtered CN features from system_server getSystemAvailableFeatures",
+                "Updated system_server getSystemAvailableFeatures",
             )
             ctor.newInstance(filtered)
         }.getOrNull()

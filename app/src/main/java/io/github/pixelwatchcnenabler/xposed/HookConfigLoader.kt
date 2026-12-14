@@ -46,7 +46,7 @@ object HookConfigLoader {
                 hookDeviceProperties = sp.getBoolean(PrefsKeys.KEY_HOOK_DEVICE_PROPERTIES, true),
                 spoofRegionProps = sp.getBoolean(PrefsKeys.KEY_SPOOF_REGION_PROPS, true),
                 spoofSimRegion = sp.getBoolean(PrefsKeys.KEY_SPOOF_SIM_REGION, true),
-                spoofGoogleExperience = sp.getBoolean(PrefsKeys.KEY_SPOOF_GOOGLE_EXPERIENCE, false),
+                unlockBindingFeatures = sp.getBoolean(PrefsKeys.KEY_UNLOCK_BINDING_FEATURES, true),
                 verboseLogging = sp.getBoolean(PrefsKeys.KEY_VERBOSE_LOGGING, true),
                 regionPreset = RegionPreset.fromCode(sp.getString(PrefsKeys.KEY_REGION_PRESET, RegionPreset.US.isoUpper)),
             )

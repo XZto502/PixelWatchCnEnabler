@@ -60,7 +60,7 @@ class MainActivity : AppCompatActivity() {
         binding.swHookDeviceProps.isChecked = prefs.getBoolean(PrefsKeys.KEY_HOOK_DEVICE_PROPERTIES, true)
         binding.swSpoofRegionProps.isChecked = prefs.getBoolean(PrefsKeys.KEY_SPOOF_REGION_PROPS, true)
         binding.swSpoofSimRegion.isChecked = prefs.getBoolean(PrefsKeys.KEY_SPOOF_SIM_REGION, true)
-        binding.swSpoofGoogleExp.isChecked = prefs.getBoolean(PrefsKeys.KEY_SPOOF_GOOGLE_EXPERIENCE, false)
+        binding.swUnlockBindingFeatures.isChecked = prefs.getBoolean(PrefsKeys.KEY_UNLOCK_BINDING_FEATURES, true)
         binding.swVerboseLogging.isChecked = prefs.getBoolean(PrefsKeys.KEY_VERBOSE_LOGGING, true)
 
         binding.swHideCnFeatures.setOnCheckedChangeListener { _, isChecked ->
@@ -78,8 +78,8 @@ class MainActivity : AppCompatActivity() {
         binding.swSpoofSimRegion.setOnCheckedChangeListener { _, isChecked ->
             prefs.edit().putBoolean(PrefsKeys.KEY_SPOOF_SIM_REGION, isChecked).apply()
         }
-        binding.swSpoofGoogleExp.setOnCheckedChangeListener { _, isChecked ->
-            prefs.edit().putBoolean(PrefsKeys.KEY_SPOOF_GOOGLE_EXPERIENCE, isChecked).apply()
+        binding.swUnlockBindingFeatures.setOnCheckedChangeListener { _, isChecked ->
+            prefs.edit().putBoolean(PrefsKeys.KEY_UNLOCK_BINDING_FEATURES, isChecked).apply()
         }
         binding.swVerboseLogging.setOnCheckedChangeListener { _, isChecked ->
             prefs.edit().putBoolean(PrefsKeys.KEY_VERBOSE_LOGGING, isChecked).apply()

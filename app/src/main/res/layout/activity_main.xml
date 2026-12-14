@@ -205,15 +205,15 @@
                         android:textAppearance="?attr/textAppearanceBodySmall" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/swSpoofGoogleExp"
+                        android:id="@+id/swUnlockBindingFeatures"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/pref_spoof_google_exp_title" />
+                        android:text="@string/pref_unlock_binding_features_title" />
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:text="@string/pref_spoof_google_exp_summary"
+                        android:text="@string/pref_unlock_binding_features_summary"
                         android:textAppearance="?attr/textAppearanceBodySmall" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch

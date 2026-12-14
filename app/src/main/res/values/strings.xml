@@ -31,8 +31,8 @@
     <string name="pref_spoof_sim_region_title">Spoof Chinese SIM / Carrier ISO</string>
     <string name="pref_spoof_sim_region_summary">Replace cn / 460xx SIM &amp; network operator signals with the selected region preset.</string>
 
-    <string name="pref_spoof_google_exp_title">Spoof GOOGLE_EXPERIENCE Feature</string>
-    <string name="pref_spoof_google_exp_summary">Optional: report com.google.android.feature.GOOGLE_EXPERIENCE as true.</string>
+    <string name="pref_unlock_binding_features_title">Unlock Pixel Watch &amp; GMS Binding Features</string>
+    <string name="pref_unlock_binding_features_summary">Expose companion_device_setup, GOOGLE_BUILD, GOOGLE_EXPERIENCE, EXCHANGE_6_2, and TURBO_PRELOAD to Google &amp; Wear apps.</string>
 
     <string name="pref_verbose_logging_title">Verbose Hook Logging</string>
     <string name="pref_verbose_logging_summary">Log intercepted checks to LSPosed logs &amp; Logcat (tag: PixelWatchCN).</string>

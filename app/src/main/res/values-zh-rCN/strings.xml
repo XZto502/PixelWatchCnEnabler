@@ -31,8 +31,8 @@
     <string name="pref_spoof_sim_region_title">伪装国内 SIM / 运营商 ISO</string>
     <string name="pref_spoof_sim_region_summary">将 cn / 460xx 运营商与国家码替换为下方所选的目标区域预设。</string>
 
-    <string name="pref_spoof_google_exp_title">伪装 GOOGLE_EXPERIENCE 特性</string>
-    <string name="pref_spoof_google_exp_summary">可选：向目标应用声明存在 com.google.android.feature.GOOGLE_EXPERIENCE。</string>
+    <string name="pref_unlock_binding_features_title">解锁 Pixel Watch 与 GMS 绑定特性</string>
+    <string name="pref_unlock_binding_features_summary">向谷歌与手表应用声明 companion_device_setup、GOOGLE_BUILD、GOOGLE_EXPERIENCE、EXCHANGE_6_2、TURBO_PRELOAD。</string>
 
     <string name="pref_verbose_logging_title">详细 Hook 日志</string>
     <string name="pref_verbose_logging_summary">将拦截记录输出到 LSPosed 日志与 Logcat（标签：PixelWatchCN）。</string>

@@ -6,7 +6,7 @@ data class HookConfig(
     val hookDeviceProperties: Boolean = true,
     val spoofRegionProps: Boolean = true,
     val spoofSimRegion: Boolean = true,
-    val spoofGoogleExperience: Boolean = false,
+    val unlockBindingFeatures: Boolean = true,
     val verboseLogging: Boolean = true,
     val regionPreset: RegionPreset = RegionPreset.US,
 ) {
