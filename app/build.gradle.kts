@@ -1,14 +1,27 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) {
+        f.inputStream().use { load(it) }
+    }
+}
+
+fun signingProp(key: String): String? =
+    localProps.getProperty(key)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(key)?.takeIf { it.isNotBlank() }
 
 android {
     namespace = "io.github.pixelwatchcnenabler"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "io.github.pixelwatchcnenabler"
+        applicationId = "io.github.xzto502.pixelwatchcnenabler"
         minSdk = 28
         targetSdk = 34
         versionCode = 3
@@ -17,10 +30,27 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val storeFileProp = signingProp("RELEASE_STORE_FILE")
+    val storePassProp = signingProp("RELEASE_STORE_PASSWORD")
+    val keyAliasProp = signingProp("RELEASE_KEY_ALIAS")
+    val keyPassProp = signingProp("RELEASE_KEY_PASSWORD")
+
+    if (storeFileProp != null && storePassProp != null && keyAliasProp != null && keyPassProp != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(storeFileProp)
+                storePassword = storePassProp
+                keyAlias = keyAliasProp
+                keyPassword = keyPassProp
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.findByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

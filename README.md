@@ -83,6 +83,8 @@
 - **Q：会修改系统分区或导致无法开机吗？**  
   A：不会。本模块完全在 LSPosed 运行时内存中工作，且 `system_server` 仅安装轻量的特性过滤 Hook，不挂载也不改写任何系统文件。
 
-## 开源协议
+## 开源仓库与协议
 
-本项目基于 [MIT License](LICENSE) 开源。
+- GitHub 源码仓库：<https://github.com/XZto502/PixelWatchCnEnabler>
+- 模块包名：`io.github.xzto502.pixelwatchcnenabler`
+- 开源协议：[MIT License](LICENSE)

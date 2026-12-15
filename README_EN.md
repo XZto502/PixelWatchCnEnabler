@@ -39,6 +39,8 @@ even after flashing `unlock-cn-gms`.
 ./gradlew assembleRelease
 ```
 
-## License
+## Repository & License
 
-[MIT](LICENSE)
+- GitHub: <https://github.com/XZto502/PixelWatchCnEnabler>
+- Package ID: `io.github.xzto502.pixelwatchcnenabler`
+- License: [MIT](LICENSE)

@@ -61,7 +61,7 @@
     <string name="pref_pairing_guide_title">配对与保活清单</string>
     <string name="pref_pairing_guide_summary">LSPosed 作用域、代理网络路由与 HyperOS 后台保活设置</string>
     <string name="pref_about_title">关于与开源协议</string>
-    <string name="pref_about_summary">v%1$s • MIT License • 开源项目</string>
+    <string name="pref_about_summary">v%1$s • MIT License • XZto502/PixelWatchCnEnabler</string>
     <string name="about_body">PixelWatchCnEnabler 是一款基于 MIT 协议开源的纯运行时 LSPosed 模块。\n\n不挂载、不修改任何系统分区文件，所有拦截逻辑仅在所勾选作用域的内存中生效。</string>
 
     <string name="section_checklist">配对与保活清单</string>

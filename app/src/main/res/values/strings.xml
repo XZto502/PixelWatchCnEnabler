@@ -61,7 +61,7 @@
     <string name="pref_pairing_guide_title">Pairing &amp; Keep-Alive Guide</string>
     <string name="pref_pairing_guide_summary">LSPosed scopes, VPN routing, and HyperOS background settings</string>
     <string name="pref_about_title">About &amp; Open Source</string>
-    <string name="pref_about_summary">v%1$s • MIT License • github.com</string>
+    <string name="pref_about_summary">v%1$s • MIT License • github.com/XZto502/PixelWatchCnEnabler</string>
     <string name="about_body">PixelWatchCnEnabler is a pure runtime LSPosed module licensed under the MIT License.\n\nNo system partition mounting or file modification is performed. All hooks run in memory only for the selected LSPosed scopes.</string>
 
     <string name="section_checklist">Setup &amp; Pairing Checklist</string>
