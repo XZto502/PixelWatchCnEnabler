@@ -1,14 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="md_theme_primary">#1A73E8</color>
+    <color name="md_theme_primary">#28529A</color>
     <color name="md_theme_onPrimary">#FFFFFF</color>
-    <color name="md_theme_primaryContainer">#D2E3FC</color>
+    <color name="md_theme_primaryContainer">#D7E3FC</color>
     <color name="md_theme_onPrimaryContainer">#041E49</color>
-    <color name="status_ok_bg">#E6F4EA</color>
-    <color name="status_ok_fg">#137333</color>
-    <color name="status_warn_bg">#FEF7E0</color>
-    <color name="status_warn_fg">#B06000</color>
-    <color name="status_err_bg">#FCE8E6</color>
-    <color name="status_err_fg">#C5221F</color>
-    <color name="ic_launcher_bg">#1A73E8</color>
+
+    <color name="surface_bg">#F7F9FC</color>
+    <color name="surface_card">#EEF2F9</color>
+    <color name="text_primary">#1A1C22</color>
+    <color name="text_secondary">#5A6070</color>
+    <color name="section_accent">#2A579A</color>
+    <color name="divider_subtle">#14000000</color>
+
+    <color name="hero_ok_bg">#D7E3FC</color>
+    <color name="hero_ok_fg">#1A3A6E</color>
+    <color name="hero_ok_watermark">#261A73E8</color>
+    <color name="hero_err_bg">#FCE8E6</color>
+    <color name="hero_err_fg">#8C1D18</color>
+    <color name="hero_err_watermark">#26C5221F</color>
+
+    <color name="pill_ok_bg">#DFF3E4</color>
+    <color name="pill_ok_fg">#137333</color>
+    <color name="pill_warn_bg">#FEF3D6</color>
+    <color name="pill_warn_fg">#9A5B00</color>
+    <color name="pill_err_bg">#FDE2DF</color>
+    <color name="pill_err_fg">#B3261E</color>
+    <color name="pill_info_bg">#DCE6FA</color>
+    <color name="pill_info_fg">#1E448A</color>
+
+    <color name="status_ok_bg">@color/pill_ok_bg</color>
+    <color name="status_ok_fg">@color/pill_ok_fg</color>
+    <color name="status_warn_bg">@color/pill_warn_bg</color>
+    <color name="status_warn_fg">@color/pill_warn_fg</color>
+    <color name="status_err_bg">@color/pill_err_bg</color>
+    <color name="status_err_fg">@color/pill_err_fg</color>
+    <color name="ic_launcher_bg">#28529A</color>
 </resources>

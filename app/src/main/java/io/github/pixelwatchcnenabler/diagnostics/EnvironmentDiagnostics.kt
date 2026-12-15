@@ -29,6 +29,11 @@ object EnvironmentDiagnostics {
         val xposedVersion: Int,
         val items: List<DiagnosticItem>,
         val plainTextReport: String,
+        val okCount: Int,
+        val totalCount: Int,
+        val wearableBindReady: Boolean,
+        val cnFlagsCleared: Boolean,
+        val gmsVersionSummary: String,
     )
 
     private const val PKG_GMS = "com.google.android.gms"
@@ -154,11 +159,24 @@ object EnvironmentDiagnostics {
             }
         }
 
+        val okCount = items.count { it.severity == Severity.OK }
+        val totalCount = items.count { it.severity != Severity.INFO }
+        val gmsSummary = buildString {
+            append(if (gmsInfo != null) "GMS v${gmsInfo.versionName ?: "?"}" else "GMS missing")
+            append(" • ")
+            append(if (watchInfo != null) "Watch v${watchInfo.versionName ?: "?"}" else "Watch app missing")
+        }
+
         return Report(
             moduleActive = active,
             xposedVersion = xposedVer,
             items = items,
             plainTextReport = text,
+            okCount = okCount,
+            totalCount = totalCount,
+            wearableBindReady = gmsInfo != null && wearableBindResolved > 0,
+            cnFlagsCleared = !hasAnyCnFlag,
+            gmsVersionSummary = gmsSummary,
         )
     }
 
